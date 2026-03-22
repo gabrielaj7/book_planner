@@ -1,8 +1,31 @@
 const express = require('express');
 const { v4: uuidv4 } = require ('uuid');
-const app = express();
 
+const app = express();
 app.use(express.json());
+
+const cors = require('cors');
+app.use(cors());
+app.use((request, response, next) => {
+  const {method, url} = request;
+  const label = `[${method.toUpperCase()}] ${url}`;
+
+  console.time(label);
+  next();
+  console.timeEnd(label);
+})
+
+app.use((request, response, next) => {
+  const {method, url} = request;
+  const label = `[${method.tUpperCase()}] ${url}`;
+
+  console.log('---');
+  console.time(label);
+
+  next();
+
+  console.timeEnd(label);
+});
 
 const books = [];
 
