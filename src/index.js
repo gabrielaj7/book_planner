@@ -1,4 +1,5 @@
 const express = require('express');
+const { v4: uuidv4 } = require ('uuid');
 const app = express();
 
 app.use(express.json());
@@ -12,7 +13,13 @@ app.post('/books', (request, response) => {
   console.log(body);
 
   const { title, author } = request.body;
-  const book = { title, author };
+
+  const book = { 
+    id: uuidv4(),
+    title, 
+    author
+  };
+
   books.push(book);
   return response.json(book);
 });
@@ -21,14 +28,15 @@ app.post('/books', (request, response) => {
 app.put('/books/:id', (request, response) => {
   const { id } = request.params;
   const { title, author } = request.body;
+  const bookIndex = books.findIndex(book => book.id === id);
 
   // Verificação básica: o livro existe nessa posição?
-  if (!books[id]) {
+  if (bookIndex < 0) {
     return response.status(400).json({ error: 'Book not found' });
   }
 
-  const book = { title, author };
-  books[id] = book;
+  const book = { id, title, author };
+  books[bookIndex] = book;
 
   return response.json(book);
 });
@@ -62,9 +70,10 @@ app.get('/books', (request, response) => {
 
 app.delete('/books/:id', (request, response) => {
   const { id } = request.params;
+  const bookIndex = bookIndex = books.findIndex(book => book.id === id);
 
   // Remove 1 item a partir da posição 'id'
-  books.splice(id, 1);
+  books.splice(bookIndex, 1);
 
   return response.status(204).send(); // Sucesso sem conteúdo
 });
