@@ -6,14 +6,6 @@ app.use(express.json());
 
 const cors = require('cors');
 app.use(cors());
-app.use((request, response, next) => {
-  const {method, url} = request;
-  const label = `[${method.toUpperCase()}] ${url}`;
-
-  console.time(label);
-  next();
-  console.timeEnd(label);
-})
 
 app.use((request, response, next) => {
   const {method, url} = request;
