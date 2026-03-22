@@ -70,7 +70,7 @@ app.get('/books', (request, response) => {
 
 app.delete('/books/:id', (request, response) => {
   const { id } = request.params;
-  const bookIndex = bookIndex = books.findIndex(book => book.id === id);
+  const bookIndex = books.findIndex(book => book.id === id);
 
   // Remove 1 item a partir da posição 'id'
   books.splice(bookIndex, 1);
