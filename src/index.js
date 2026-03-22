@@ -17,7 +17,7 @@ app.use((request, response, next) => {
 
 app.use((request, response, next) => {
   const {method, url} = request;
-  const label = `[${method.tUpperCase()}] ${url}`;
+  const label = `[${method.toUpperCase()}] ${url}`;
 
   console.log('---');
   console.time(label);
